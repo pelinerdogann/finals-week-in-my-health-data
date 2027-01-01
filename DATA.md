@@ -4,7 +4,7 @@
 
 Everything comes from the Apple Health export of my iPhone (Health app → profile → Export All Health Data). The export is one large XML file with every single measurement the phone recorded since May 2017. I don't upload it here because it is personal.
 
-I turned it into a daily table, `data/processed/daily.csv`, with one row per day.
+I turned it into a daily table, `data/processed/daily.csv`, with one row per day, using `src/build_daily.py`.
 
 ## Columns of `daily.csv`
 
@@ -22,7 +22,22 @@ I turned it into a daily table, `data/processed/daily.csv`, with one row per day
 | `bedtime` | hours | Estimated time I went to sleep that night. Counted from midnight of that day, so 26.5 means 02:30 the next morning |
 | `wake_time` | hours | Estimated time I woke up that morning (10.5 = 10:30) |
 | `rest_hours` | hours | Length of the night's longest period without any steps |
-| `university` | 0 / 1 | 1 if the day is on or after 1 October 2022, when I started at Sabancı |
+| `university` | 0 / 1 | 1 if the day is on or after 26 September 2022, the first week of classes at Sabancı |
+
+## Academic calendar labels: `daily_labeled.csv`
+
+`src/label_days.py` takes the university days of `daily.csv` and adds four columns using the official Sabancı academic calendar (class start dates, final exam periods and holidays, in `data/calendar/`):
+
+| Column | Description |
+|---|---|
+| `semester` | e.g. `2023-Fall`. Empty during breaks |
+| `week` | Week of the semester. Week 1 is the week classes start |
+| `period` | `midterm1` (weeks 7–8), `midterm2` (weeks 10–11), `finals` (official final exam period), `regular` (other teaching weeks), `break` (between semesters) |
+| `holiday` | 1 on official holidays (Republic Day, Bayram, spring break, New Year…) |
+
+Midterm weeks are an assumption: most of my midterms were in weeks 7–8 and the second ones in weeks 10–11, but not every course had a second midterm and some exams fell on other weeks.
+
+In Fall 2022 classes started on 3 October, but my data shows I was already on campus from 26 September (orientation week), so the university period starts on 26 September while week numbers start from 3 October.
 
 ## How some columns are calculated
 
@@ -30,8 +45,8 @@ I turned it into a daily table, `data/processed/daily.csv`, with one row per day
 
 **Bedtime and wake-up time.** I don't have an Apple Watch, so there is no real sleep data. Instead, for every night I look at the window from 18:00 to 16:00 the next day and find the longest stretch with no recorded steps. The start of that stretch is `bedtime` and the end is `wake_time`. Step records under 20 steps are ignored, so picking up the phone at night doesn't break the stretch. If the phone was left on a desk during the day, this can be off, so these columns are rough estimates.
 
-## Coverage (university period, Oct 2022 – Nov 2026)
+## Coverage (university period, Sep 2022 – Nov 2026)
 
-- 1,518 days, no missing days for steps and distance
+- 1,523 days, no missing days for steps and distance
 - Bedtime / wake time missing for about 50 days (no clear rest period that night)
 - Headphone volume missing for about 420 days (no headphone use)
