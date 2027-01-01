@@ -4,7 +4,7 @@
 
 Everything comes from the Apple Health export of my iPhone (Health app → profile → Export All Health Data). The export is one large XML file with every single measurement the phone recorded since May 2017. I don't upload it here because it is personal.
 
-I turned it into a daily table, `data/processed/daily.csv`, with one row per day, using `src/build_daily.py`.
+I turned it into a daily table, `data/processed/daily.csv`, with one row per day, using `src/build_daily.py`. That table covers 2017–2026 and stays on my computer. The file in this repo is `data/processed/daily_labeled.csv`: only the university days and only the columns used in the analysis, plus the calendar labels below.
 
 ## Columns of `daily.csv`
 
@@ -26,7 +26,7 @@ I turned it into a daily table, `data/processed/daily.csv`, with one row per day
 
 ## Academic calendar labels: `daily_labeled.csv`
 
-`src/label_days.py` takes the university days of `daily.csv` and adds four columns using the official Sabancı academic calendar (class start dates, final exam periods and holidays, in `data/calendar/`):
+`src/label_days.py` takes the university days of `daily.csv`, keeps `date`, `weekday`, `steps`, `distance_km`, `flights`, `headphone_db`, `bedtime`, `wake_time` and `rest_hours`, and adds four columns using the official Sabancı academic calendar (class start dates, final exam periods and holidays, in `data/calendar/`):
 
 | Column | Description |
 |---|---|

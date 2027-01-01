@@ -11,7 +11,7 @@ My iPhone has been counting my steps for more than two years. I want to see whet
 
 Since there is no sleep data, I estimate wake-up and bedtime from the first and last steps recorded each day. It is rough, but it should show if my daily rhythm shifts during exams.
 
-The raw export is private and is not in this repo. Only daily summaries will be uploaded.
+The raw export is private and is not in this repo. The daily table used in the analysis is in `data/processed/daily_labeled.csv` (see [DATA.md](DATA.md)).
 
 ## Hypotheses
 

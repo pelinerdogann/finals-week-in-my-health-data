@@ -47,5 +47,7 @@ days["holiday"] = 0
 for _, h in holidays.iterrows():
     days.loc[days["date"].between(h.start, h.end), "holiday"] = 1
 
-days.to_csv("data/processed/daily_labeled.csv", index=False)
+keep = ["date", "weekday", "steps", "distance_km", "flights", "headphone_db",
+        "bedtime", "wake_time", "rest_hours", "semester", "week", "period", "holiday"]
+days[keep].to_csv("data/processed/daily_labeled.csv", index=False)
 print(days["period"].value_counts().to_string())
